@@ -229,3 +229,8 @@ body {
     text-align: left;
   }
 }
+
+/* Dedicated Contact Page Band */
+.contact-page-band {
+  padding: 6.5rem 0;
+}
