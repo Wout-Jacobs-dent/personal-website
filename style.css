@@ -1,3 +1,13 @@
+:root {
+  --kul-navy: #00407a;
+  --kul-cyan: #52bdec;
+  --biomat-teal: #4689a2;
+  --biomat-dark: #132238;
+  --text-main: #1a202c;
+  --text-muted: #4a5568;
+  --bg-light: #f4f7f9;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -8,11 +18,12 @@ html {
 
 body {
   margin: 0;
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #1f1f1f;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
   background-color: #ffffff;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  border-top: 3px solid var(--kul-navy);
 }
 
 .container {
@@ -36,10 +47,15 @@ body {
 
 .brand {
   text-decoration: none;
-  color: #111111;
-  font-size: 1.05rem;
+  color: var(--text-main);
+  font-size: 0.98rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  transition: color 0.2s ease;
+}
+
+.brand:hover {
+  color: var(--kul-navy);
 }
 
 .nav {
@@ -49,17 +65,18 @@ body {
 
 .nav-link {
   text-decoration: none;
-  color: #333333;
+  color: var(--text-muted);
   font-size: 0.92rem;
-  padding-bottom: 3px;
-  border-bottom: 1.5px solid transparent;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-link.active,
 .nav-link:hover {
-  color: #000000;
-  border-bottom-color: #111111;
+  color: var(--kul-navy);
+  border-bottom-color: var(--kul-cyan);
 }
 
 /* Hero Section */
@@ -70,39 +87,44 @@ body {
 
 .hero-name {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-size: clamp(2.6rem, 5vw, 3.85rem);
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #1a1a1a;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
 }
 
 .hero-name .first-name {
-  font-weight: 300;
-}
-
-.hero-name .last-name {
   font-weight: 400;
 }
 
+.hero-name .last-name {
+  font-weight: 600;
+  color: var(--kul-navy);
+}
+
 .hero-credentials {
-  margin: 0 0 1rem;
-  font-size: 1.15rem;
-  font-weight: 300;
+  margin: 0 0 0.85rem;
+  font-size: 1.1rem;
+  font-weight: 400;
   font-style: italic;
-  color: #4a4a4a;
+  color: var(--biomat-teal);
 }
 
 .hero-specialties {
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 300;
-  color: #4a4a4a;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.hero-socials {
+  margin-top: 2rem;
 }
 
 /* Dark Resume Section */
 .resume-section {
-  background-color: #1e1e1e;
-  color: #e5e5e5;
+  background-color: var(--biomat-dark);
+  color: #e2e8f0;
   padding: 6rem 0;
 }
 
@@ -115,29 +137,39 @@ body {
 
 .resume-title-col h2 {
   margin: 0;
-  font-size: 2rem;
-  font-weight: 300;
+  font-size: 1.9rem;
+  font-weight: 500;
   color: #ffffff;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+.resume-title-col h2::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  background-color: var(--kul-cyan);
+  margin-top: 0.75rem;
 }
 
 .resume-body-col p {
   margin: 0 0 1.5rem;
-  font-size: 0.96rem;
-  font-weight: 300;
+  font-size: 0.95rem;
+  font-weight: 400;
   line-height: 1.8;
-  color: #d4d4d4;
+  color: #cbd5e1;
 }
 
 .resume-body-col p:last-child {
   margin-bottom: 0;
 }
 
-/* Light Gray Contact Footer */
+/* Light Contact Footer */
 .contact-footer {
-  background-color: #f4f5f6;
+  background-color: var(--bg-light);
+  border-top: 1px solid #e2e8f0;
   padding: 4.5rem 0;
-  color: #2c2c2c;
+  color: var(--text-main);
 }
 
 .footer-grid {
@@ -148,18 +180,18 @@ body {
 }
 
 .footer-name {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .footer-name strong {
-  font-weight: 400;
-  color: #111111;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
 .footer-sub {
   font-size: 0.92rem;
-  font-weight: 300;
-  color: #555555;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .footer-emails {
@@ -171,13 +203,14 @@ body {
 
 .footer-emails a {
   text-decoration: none;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.92rem;
+  font-weight: 400;
   transition: color 0.2s ease;
 }
 
 .footer-emails a:hover {
-  color: #111111;
+  color: var(--kul-navy);
 }
 
 .footer-socials {
@@ -187,15 +220,15 @@ body {
 }
 
 .footer-socials a {
-  color: #1a1a1a;
+  color: var(--text-main);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-socials a:hover {
-  opacity: 0.65;
+  color: var(--biomat-teal);
   transform: translateY(-1px);
 }
 
@@ -233,8 +266,4 @@ body {
 /* Dedicated Contact Page Band */
 .contact-page-band {
   padding: 6.5rem 0;
-}
-
-.hero-socials {
-  margin-top: 1.75rem;
 }
